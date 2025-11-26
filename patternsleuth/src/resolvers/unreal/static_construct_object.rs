@@ -53,6 +53,7 @@ impl_resolver_singleton!(all, StaticConstructObjectInternalPatterns, |ctx| async
 
         */
         "c6 44 24 30  00 0f 57 c0 0f 11 44 24 38 4c 89 ff e8 | ?? ?? ?? ?? 48 89",
+        "E8 | ?? ?? ?? ?? 4C 8B 45 ?? 48 8B F8 4D 85 C0"
     ];
 
     let res = join_all(patterns.iter().map(|p| ctx.scan(Pattern::new(p).unwrap()))).await;
