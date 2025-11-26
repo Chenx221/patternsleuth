@@ -69,7 +69,7 @@ impl_resolver!(all, EngineVersion, |ctx| async {
         "C7 47 20 | 04 00 ?? 00 66 89 6F 24 C7 47 28 ?? ?? ?? ?? 49",
         "C7 03 | 04 00 ?? 00 66 89 6B 04 89 7B 08 48 83 C3 10",
         "41 C7 06 | 05 00 ?? ?? 48 8B 5C 24 ?? 49 8D 76 ?? 33 ED 41 89 46",
-        "C7 06 | 05 00 ?? ?? 48 8B 5C 24 20 4C 8D 76 10 33 ED",
+        // "C7 06 | 05 00 ?? ?? 48 8B 5C 24 20 4C 8D 76 10 33 ED",
         "11 76 30 c7 46 20 | 04 00 ?? 00",
         // maybe better go from BuildSettings::GetBranchName -> FGlobalEngineVersions::FGlobalEngineVersions
         "0F 57 C0 0F 11 43 10 C7 03 | 05 ?? ?? ?? 66 C7 43 04 ?? ??", // <- last one is patch
@@ -80,6 +80,7 @@ impl_resolver!(all, EngineVersion, |ctx| async {
         "C7 46 20 | 05 00 ?? ?? 48 8D 44 24 20",
         "C7 4? 20 | 05 00 ?? ?? 66 44 89 ?? 24",
         "C7 ?? 24 20 | 05 00 ?? ?? 48 8D 45 F0",
+        "C7 06 | 05 00 ?? ?? 48 8B 5C 24 ?? 4C 8D 76 ?? 33 ED",
     ];
 
     let res = join_all(patterns.iter().map(|p| ctx.scan(Pattern::new(p).unwrap()))).await;
