@@ -78,6 +78,12 @@ impl_resolver_singleton!(all, FTextFString, |ctx| async {
             Directness::Direct,
             "48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 48 8D 05 ?? ?? ?? ?? 33 F6 48 8B D9 48 89 44 24",
         ),
+        // UE 5.6 
+        // FText::FromString(FString const &)
+        (
+            Directness::Direct,
+            "48 8B C4 56 57 48 83 EC ?? 48 89 58 ?? 48 8B F9",
+        )
     ];
 
     let res = join_all(
